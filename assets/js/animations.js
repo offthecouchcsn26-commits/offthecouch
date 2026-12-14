@@ -58,7 +58,6 @@
 
   function heroIntro() {
     gsap.timeline({ defaults: { ease: 'expo.out' } })
-      .to('.hero__eyebrow', { opacity: 1, y: 0, duration: 1 }, 0)
       .to(heroChars, { yPercent: 0, duration: 1.3, stagger: .045 }, .05)
       .to(heroScript, { clipPath: 'inset(-30% -10% -30% -10%)', duration: 1.5, ease: 'power3.inOut' }, .35)
       .to('.estd', { opacity: 1, y: 0, duration: 1 }, .7)

@@ -44,7 +44,6 @@
   .event__row{flex-direction:column;gap:4px}
   .countdown div{min-width:64px;padding:12px 6px}
   .loader__panel{padding:24px 22px}
-  .loader__top span:last-child{display:none}
   .footer__row{flex-direction:column;gap:10px}
 }
 

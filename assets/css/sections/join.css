@@ -24,3 +24,7 @@ form:hover,form:focus-within{animation-play-state:paused;translate:0 -8px;
 form .btn{justify-self:start;margin-top:8px}
 .form-note{font-size:.85rem;opacity:.6}
 .thanks{display:none;padding:32px 36px;font-weight:500;border-top:4px solid var(--olive)}
+.join .lede .fee{color:var(--orange);font-weight:700}
+.form-error{color:#F2A0A8;font-size:.9rem;margin-top:-6px}
+.btn.is-busy{opacity:.7;pointer-events:none}
+.thanks__ref{display:block;margin-top:10px;font-size:.8rem;font-weight:400;opacity:.6}

@@ -43,14 +43,7 @@
   const pushLine = document.getElementById('pushLine');
   document.getElementById('push').addEventListener('click', () => swapText(pushLine, pushes[pi++ % pushes.length]));
 
-  // Join form (front end only, not sent anywhere yet)
-  document.getElementById('joinForm').addEventListener('submit', e => {
-    e.preventDefault();
-    e.target.style.display = 'none';
-    const thanks = document.getElementById('thanks');
-    thanks.style.display = 'block';
-    if (window.gsap) gsap.from(thanks, { y: 30, opacity: 0, duration: .8, ease: 'expo.out' });
-  });
+  // Join form: see payment.js (Razorpay checkout)
 
   // Fade text out, swap it, fade back in
   function swapText(el, text) {

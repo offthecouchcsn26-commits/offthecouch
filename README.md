@@ -1,4 +1,4 @@
-# OFF THE COUCH · Run Club — landing page
+# OFF THE COUCH — landing page
 
 Static landing page: plain HTML, CSS and JavaScript, with no build step. Motion libraries load from a CDN:
 GSAP + ScrollTrigger (scroll animations), Lenis (smooth scrolling) and Three.js (hero 3D objects).
@@ -55,6 +55,26 @@ theraceclub/
 
 Visitors with "reduce motion" turned on get the full content with no animation. If the CDN is unreachable,
 the page still shows everything in its final state.
+
+## Payments (Razorpay)
+
+The join form takes a one-time joining fee through Razorpay Checkout (UPI, cards, netbanking, wallets).
+
+- `assets/js/payment.js` opens the payment popup.
+- `api/create-order.js` (Vercel function) creates the order; the amount is set on the server.
+- `api/verify-payment.js` checks Razorpay's signature before the page says "You're in".
+- Each member's name, number and pace are saved as notes on their order: see them in the Razorpay dashboard under **Orders/Payments**.
+
+Setup on Vercel (Project → Settings → Environment Variables), then redeploy:
+
+| Variable | Value |
+| --- | --- |
+| `RAZORPAY_KEY_ID` | `rzp_test_…` while testing, `rzp_live_…` when live |
+| `RAZORPAY_KEY_SECRET` | the matching secret |
+| `JOIN_FEE_INR` | the fee in rupees, e.g. `199` |
+
+Keep the fee shown in the join text in `index.html` the same as `JOIN_FEE_INR`.
+The python server above can't run the `api/` functions; to test payments locally use `npx vercel dev` with a `.env.local` (see `.env.example`).
 
 ## Conventions
 

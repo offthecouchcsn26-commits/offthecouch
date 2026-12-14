@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OFF THE COUCH · Run Club</title>
+<title>OFF THE COUCH</title>
 <meta name="description" content="OFF THE COUCH, a run club in Chhatrapati Sambhajinagar. The beginning of better habits.">
 <meta name="theme-color" content="#231F1C">
 <link rel="icon" type="image/png" href="assets/images/brand/logo.png">
-<meta property="og:title" content="OFF THE COUCH · Run Club">
+<meta property="og:title" content="OFF THE COUCH">
 <meta property="og:image" content="assets/images/brand/logo.png">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,6 +23,9 @@
 <script src="assets/js/animations.js" defer></script>
 <script src="assets/js/loader.js" defer></script>
 <script src="assets/js/interactions.js" defer></script>
+<!-- Razorpay Checkout (payment popup for the join form) -->
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+<script src="assets/js/payment.js" defer></script>
 
 <!-- Three.js for the hero objects (ES module: needs the page served over http, see README) -->
 <script type="importmap">
@@ -34,8 +37,14 @@
 <script type="module" src="assets/js/hero3d.js"></script>
 
 <!-- Vercel Web Analytics (plain-HTML setup; only reports once deployed on Vercel with Analytics enabled) -->
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  // the script only exists on Vercel; skip it on the local static preview so it doesn't 404
+  window.OTC_STATIC_PREVIEW = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && location.port === '5173';
+  if (!window.OTC_STATIC_PREVIEW) {
+    var s = document.createElement('script'); s.defer = true; s.src = '/_vercel/insights/script.js'; document.head.appendChild(s);
+  }
+</script>
 </head>
 <body>
 
@@ -44,7 +53,6 @@
   <div class="loader__curtain"></div>
   <div class="loader__panel">
     <div class="loader__top">
-      <span>The Run Club</span>
       <span>Chhatrapati Sambhajinagar</span>
     </div>
     <div class="loader__mark">
@@ -77,7 +85,6 @@
 <header class="hero" id="top">
   <canvas class="hero__canvas" id="hero3d" aria-hidden="true"></canvas>
   <div class="hero__content">
-    <p class="eyebrow hero__eyebrow" data-hero>The Run Club</p>
     <h1 class="wordmark" aria-label="OFF THE COUCH">
       <span class="mask"><span class="wordmark__block" data-split="chars">OFF THE</span></span>
       <span class="mask mask--script"><span class="wordmark__script" data-hero-script>Couch</span></span>
@@ -92,7 +99,7 @@
   <div class="hero__meta wrap" data-hero>
     <span>Chhatrapati Sambhajinagar</span>
     <span class="hero__scroll"><i></i>Scroll</span>
-    <span>First run · 26.12</span>
+    <span>First run · 27.12</span>
   </div>
 </header>
 
@@ -131,7 +138,7 @@
         <span class="bib__tag">OFF THE COUCH · 2026</span>
         <div class="bib__num">01</div>
         <h3>Community</h3>
-        <p>Meet people who move. Get to know each other, and your city, one run at a time.</p>
+        <p>Meet people who move. Get to know each other, and your city, one event at a time.</p>
       </article>
       <article class="bib" style="--c:var(--orange)" data-bib>
         <i class="pin"></i><i class="pin"></i><i class="pin"></i><i class="pin"></i>
@@ -191,8 +198,8 @@
 
 <div class="marquee brown reverse" aria-hidden="true">
   <div class="marquee__track">
-    <span>Come for the run</span><span>Stay for the people</span><span>Walk</span><span>Jog</span><span>Run</span>
-    <span>Come for the run</span><span>Stay for the people</span><span>Walk</span><span>Jog</span><span>Run</span>
+    <span>Come for the fun</span><span>Stay for the people</span><span>Walk</span><span>Jog</span><span>Run</span>
+    <span>Come for the fun</span><span>Stay for the people</span><span>Walk</span><span>Jog</span><span>Run</span>
   </div>
 </div>
 
@@ -233,16 +240,17 @@
     <div>
       <p class="eyebrow">04 / Join</p>
       <h2 data-split="words">Join the club</h2>
-      <!-- PLACEHOLDER copy: intro line and form are invented; the form is not connected to anything yet -->
-      <p class="lede placeholder" data-reveal>No fees, no pressure, no fitness level required. Drop your details and we’ll share the meeting point before the first run.</p>
-      <form id="joinForm" class="placeholder" data-reveal>
-        <div class="field"><input id="name" name="name" required placeholder=" "><label for="name">Name</label></div>
-        <div class="field"><input id="phone" name="phone" type="tel" required placeholder=" "><label for="phone">WhatsApp number</label></div>
+      <!-- PLACEHOLDER copy: the fee shown here must match JOIN_FEE_INR in Vercel (the server decides what is actually charged) -->
+      <p class="lede placeholder" data-reveal>One small joining fee of <strong class="fee">₹199</strong>, no pressure, no fitness level required. Drop your details, pay securely, and we’ll share the meeting point before the first run.</p>
+      <form id="joinForm" data-reveal novalidate>
+        <div class="field"><input id="name" name="name" autocomplete="name" required placeholder=" "><label for="name">Name</label></div>
+        <div class="field"><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder=" "><label for="phone">WhatsApp number</label></div>
         <div class="field field--select"><select id="pace" name="pace"><option>Walk</option><option>Jog</option><option>Run</option><option>Not sure yet</option></select><label for="pace">Your pace</label></div>
-        <button type="submit" class="btn btn-maroon roll"><span data-text="Count me in">Count me in</span></button>
-        <p class="form-note">We’ll only use this to share run updates.</p>
+        <button type="submit" class="btn btn-maroon roll" id="joinBtn"><span data-text="Count me in & pay">Count me in &amp; pay</span></button>
+        <p class="form-error" id="joinError" role="alert" hidden></p>
+        <p class="form-note">Secure payment by Razorpay: UPI, cards, netbanking. We’ll only use your number to share run updates.</p>
       </form>
-      <div class="thanks" id="thanks">You’re in! See you at sunrise. We’ll message you the meeting point soon.</div>
+      <div class="thanks" id="thanks" tabindex="-1">Payment received. You’re in! See you at sunrise. We’ll message you on WhatsApp with the details soon.<span class="thanks__ref" id="thanksRef"></span></div>
     </div>
     <div class="join__media" data-reveal="clip"><img src="assets/images/photos/runner-stretching-track.jpg" alt="Runner stretching on a track" loading="lazy"></div>
   </div>
@@ -266,9 +274,8 @@
 <footer class="footer">
   <div class="wrap">
     <div class="footer__row">
-      <p>OFF THE COUCH · Run Club · Chhatrapati Sambhajinagar · ESTD 2026</p>
-      <!-- PLACEHOLDER: add real Instagram / contact links -->
-      <p class="placeholder">Instagram · WhatsApp · hello@example.com</p>
+      <p>OFF THE COUCH · A Fitness Community · Chhatrapati Sambhajinagar · ESTD 2026</p>
+      <p><a class="footer__link" href="https://www.instagram.com/weareoffthecouch/" target="_blank" rel="noopener">Instagram ↗</a> · <a class="footer__link" href="https://wa.me/919404589777" target="_blank" rel="noopener">WhatsApp ↗</a> · <a class="footer__link" href="mailto:offthecouchcsn26@gmail.com">offthecouchcsn26@gmail.com</a></p>
       <a href="#top" data-scroll class="roll footer__top"><span data-text="Back to top ↑">Back to top ↑</span></a>
     </div>
     <div class="footer__mark" aria-hidden="true">
