@@ -1,6 +1,6 @@
 .join{padding:150px 0;background:linear-gradient(var(--ink),var(--dark) 320px);color:var(--paper);position:relative;overflow:hidden}
 .join .eyebrow{color:var(--orange);margin-bottom:18px}
-.join__grid{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center}
+.join__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:72px;align-items:center}
 .join .lede{margin:22px 0 36px;opacity:.85}
 .join__media{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5}
 .join__media img{width:100%;height:100%;object-fit:cover;transform:scale(1.2);will-change:transform}
@@ -9,7 +9,21 @@ html:not(.anim) .join__media img{transform:none}
 form,.thanks{max-width:520px;border-radius:var(--radius);background:linear-gradient(160deg,#3a322d,#2f2825);border:1px solid rgba(241,233,216,.08);
   box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 10px 20px rgba(0,0,0,.18),0 30px 60px -10px rgba(0,0,0,.45),0 60px 90px -30px rgba(0,0,0,.5);
   transition:box-shadow .6s var(--ease-out),translate .6s var(--ease-out)}
-form{display:grid;gap:22px;padding:36px 36px 30px;animation:cardFloat 6s ease-in-out infinite}
+form{animation:cardFloat 6s ease-in-out infinite}
+/* Join card: fields on the left, a "What to expect" panel that slides open to the right */
+.join-card{position:relative;z-index:2;display:flex;align-items:stretch;width:max-content;max-width:none}
+.join-card__fields{display:grid;gap:22px;align-content:start;width:520px;padding:36px 36px 30px}
+.join-card__expect{width:0;overflow:hidden;transition:width .9s var(--ease-out)}
+.join-card__expect-inner{width:380px;height:100%;padding:40px 36px 30px 34px;border-left:1px solid rgba(241,233,216,.1);
+  opacity:0;translate:28px 0;transition:opacity .5s ease,translate .8s var(--ease-out)}
+.join-card.is-open .join-card__expect{width:380px}
+.join-card.is-open .join-card__expect-inner{opacity:1;translate:0 0;transition-delay:.25s}
+.join-card__expect .eyebrow{color:var(--orange);margin-bottom:18px}
+.join-card__expect p:not(.eyebrow){line-height:1.7;opacity:.88}
+.join-card__expect p+p:not(.eyebrow){margin-top:16px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.field input[type=number]{-moz-appearance:textfield}
+.field input::-webkit-outer-spin-button,.field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 form:hover,form:focus-within{animation-play-state:paused;translate:0 -8px;
   box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 14px 28px rgba(0,0,0,.2),0 44px 80px -12px rgba(0,0,0,.55),0 80px 120px -30px rgba(0,0,0,.55)}
 @keyframes cardFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
@@ -22,9 +36,7 @@ form:hover,form:focus-within{animation-play-state:paused;translate:0 -8px;
 .field input:focus,.field select:focus{border-color:var(--orange)}
 .field input:focus+label,.field input:not(:placeholder-shown)+label,.field--select label{transform:translateY(-24px);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
 form .btn{justify-self:start;margin-top:8px}
-.form-note{font-size:.85rem;opacity:.6}
 .thanks{display:none;padding:32px 36px;font-weight:500;border-top:4px solid var(--olive)}
-.join .lede .fee{color:var(--orange);font-weight:700}
 .form-error{color:#F2A0A8;font-size:.9rem;margin-top:-6px}
 .btn.is-busy{opacity:.7;pointer-events:none}
 .thanks__ref{display:block;margin-top:10px;font-size:.8rem;font-weight:400;opacity:.6}

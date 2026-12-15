@@ -9,6 +9,16 @@
   const errorEl = document.getElementById('joinError');
   const thanks = document.getElementById('thanks');
 
+  // "What to expect" panel slides open once the visitor starts filling the card
+  const expect = document.getElementById('joinExpect');
+  form.addEventListener('focusin', () => {
+    if (form.classList.contains('is-open')) return;
+    form.classList.add('is-open');
+    expect.setAttribute('aria-hidden', 'false');
+    // the card changes size: let scroll-based animations re-measure afterwards
+    if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 950);
+  });
+
   const showError = msg => { errorEl.textContent = msg; errorEl.hidden = !msg; };
   const busy = on => { btn.classList.toggle('is-busy', on); btn.disabled = on; btn.setAttribute('aria-busy', on); };
 
@@ -22,7 +32,7 @@
 
   function done(paymentId) {
     form.style.display = 'none';
-    document.getElementById('thanksRef').textContent = 'Payment ID: ' + paymentId;
+    document.getElementById('thanksRef').textContent = 'Reference: ' + paymentId;
     thanks.style.display = 'block';
     thanks.focus({ preventScroll: true });
     if (window.gsap) gsap.from(thanks, { y: 30, opacity: 0, duration: .8, ease: 'expo.out' });
@@ -31,11 +41,15 @@
   form.addEventListener('submit', async e => {
     e.preventDefault();
     showError('');
-    const name = form.name.value.trim();
-    const phone = form.phone.value.replace(/[^\d+]/g, '');
-    const pace = form.pace.value;
-    if (name.length < 2) { showError('Please enter your name.'); form.name.focus(); return; }
-    if (!/^\+?\d{10,13}$/.test(phone)) { showError('Please enter a valid WhatsApp number.'); form.phone.focus(); return; }
+    const f = form.elements;
+    const name = f.name.value.trim();
+    const phone = f.phone.value.replace(/[^\d+]/g, '');
+    const age = Number(f.age.value);
+    const size = f.size.value;
+    if (name.length < 2) { showError('Please enter your name.'); f.name.focus(); return; }
+    if (!/^\+?\d{10,13}$/.test(phone)) { showError('Please enter a valid phone number.'); f.phone.focus(); return; }
+    if (!Number.isInteger(age) || age < 5 || age > 99) { showError('Please enter your age.'); f.age.focus(); return; }
+    if (!size) { showError('Please choose a T-shirt size.'); f.size.focus(); return; }
     if (window.OTC_STATIC_PREVIEW) {
       showError('Payments need the server functions: they work on the Vercel site, or locally with "npx vercel dev".');
       return;
@@ -45,7 +59,7 @@
     busy(true);
     let order;
     try {
-      order = await post('/api/create-order', { name, phone, pace });
+      order = await post('/api/create-order', { name, phone, age, size });
     } catch (err) {
       busy(false); showError(err.message); return;
     }
@@ -59,7 +73,7 @@
       description: 'Run club joining fee',
       image: new URL('assets/images/brand/logo.png', location.href).href,
       prefill: { name, contact: phone },
-      notes: { pace },
+      notes: { age: String(age), size },
       theme: { color: '#7A1E2A' },
       handler: async response => {
         try {

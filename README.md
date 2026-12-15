@@ -63,7 +63,7 @@ The join form takes a one-time joining fee through Razorpay Checkout (UPI, cards
 - `assets/js/payment.js` opens the payment popup.
 - `api/create-order.js` (Vercel function) creates the order; the amount is set on the server.
 - `api/verify-payment.js` checks Razorpay's signature before the page says "You're in".
-- Each member's name, number and pace are saved as notes on their order: see them in the Razorpay dashboard under **Orders/Payments**.
+- Each member's name, phone, age and T-shirt size are saved as notes on their order: see them in the Razorpay dashboard under **Orders/Payments**.
 
 Setup on Vercel (Project → Settings → Environment Variables), then redeploy:
 
@@ -73,7 +73,9 @@ Setup on Vercel (Project → Settings → Environment Variables), then redeploy:
 | `RAZORPAY_KEY_SECRET` | the matching secret |
 | `JOIN_FEE_INR` | the fee in rupees, e.g. `199` |
 
-Keep the fee shown in the join text in `index.html` the same as `JOIN_FEE_INR`.
+The page itself never mentions the fee; Razorpay shows the amount in its payment window.
+
+Sign-ups can also be saved to a Google Sheet: see `integrations/google-sheet/README.md`.
 The python server above can't run the `api/` functions; to test payments locally use `npx vercel dev` with a `.env.local` (see `.env.example`).
 
 ## Conventions

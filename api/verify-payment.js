@@ -2,6 +2,7 @@
 // Checks Razorpay's signature so the "You're in" message only shows for a genuine payment.
 const crypto = require('crypto');
 const { config, send, readBody } = require('./_razorpay');
+const { logToSheet } = require('./_sheet');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
@@ -18,5 +19,6 @@ module.exports = async (req, res) => {
 
   const expected = crypto.createHmac('sha256', cfg.keySecret).update(`${orderId}|${paymentId}`).digest('hex');
   const ok = crypto.timingSafeEqual(Buffer.from(expected, 'hex'), Buffer.from(signature, 'hex'));
+  if (ok) await logToSheet({ action: 'paid', orderId, paymentId });
   return send(res, ok ? 200 : 400, { ok });
 };

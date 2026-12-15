@@ -116,9 +116,9 @@
     <div class="manifesto__media">
       <img src="assets/images/photos/pack-motion-blur.jpg" alt="A pack of runners blurred in motion">
     </div>
-    <h2 class="manifesto__words" aria-label="Come for the run, stay for the people">
+    <h2 class="manifesto__words" aria-label="Come for the fun, stay for the people">
       <span class="manifesto__left">Come for</span>
-      <span class="manifesto__right">the run</span>
+      <span class="manifesto__right">the fun</span>
     </h2>
     <p class="manifesto__caption">Stay for <em>the people.</em></p>
   </div>
@@ -240,17 +240,30 @@
     <div>
       <p class="eyebrow">04 / Join</p>
       <h2 data-split="words">Join the club</h2>
-      <!-- PLACEHOLDER copy: the fee shown here must match JOIN_FEE_INR in Vercel (the server decides what is actually charged) -->
-      <p class="lede placeholder" data-reveal>One small joining fee of <strong class="fee">₹199</strong>, no pressure, no fitness level required. Drop your details, pay securely, and we’ll share the meeting point before the first run.</p>
-      <form id="joinForm" data-reveal novalidate>
-        <div class="field"><input id="name" name="name" autocomplete="name" required placeholder=" "><label for="name">Name</label></div>
-        <div class="field"><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder=" "><label for="phone">WhatsApp number</label></div>
-        <div class="field field--select"><select id="pace" name="pace"><option>Walk</option><option>Jog</option><option>Run</option><option>Not sure yet</option></select><label for="pace">Your pace</label></div>
-        <button type="submit" class="btn btn-maroon roll" id="joinBtn"><span data-text="Count me in & pay">Count me in &amp; pay</span></button>
-        <p class="form-error" id="joinError" role="alert" hidden></p>
-        <p class="form-note">Secure payment by Razorpay: UPI, cards, netbanking. We’ll only use your number to share run updates.</p>
+      <p class="lede placeholder" data-reveal>No pressure, no fitness level required. Drop your details and we’ll share the meeting point before the first run.</p>
+      <form id="joinForm" class="join-card" data-reveal novalidate>
+        <div class="join-card__fields">
+          <div class="field"><input id="name" name="name" autocomplete="name" required placeholder=" " aria-controls="joinExpect"><label for="name">Name</label></div>
+          <div class="field"><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder=" "><label for="phone">Phone number</label></div>
+          <div class="field-row">
+            <div class="field"><input id="age" name="age" type="number" inputmode="numeric" min="5" max="99" required placeholder=" "><label for="age">Age</label></div>
+            <div class="field field--select"><select id="size" name="size" required>
+              <option value="" disabled selected>Choose</option><option>S</option><option>M</option><option>L</option><option>XL</option>
+            </select><label for="size">T-shirt size</label></div>
+          </div>
+          <button type="submit" class="btn btn-maroon roll" id="joinBtn"><span data-text="Count me in">Count me in</span></button>
+          <p class="form-error" id="joinError" role="alert" hidden></p>
+        </div>
+        <!-- opens to the right (below on smaller screens) when the visitor starts filling the form -->
+        <aside class="join-card__expect" id="joinExpect" aria-hidden="true">
+          <div class="join-card__expect-inner">
+            <p class="eyebrow">What to expect</p>
+            <p>A spread of oatmeal bowls, protein cheesecakes, crunch of rice cake with peanut butter, protein cold coffee, BCAA drinks.</p>
+            <p>Bag full of goodies and memories you can carry with you even after the event!</p>
+          </div>
+        </aside>
       </form>
-      <div class="thanks" id="thanks" tabindex="-1">Payment received. You’re in! See you at sunrise. We’ll message you on WhatsApp with the details soon.<span class="thanks__ref" id="thanksRef"></span></div>
+      <div class="thanks" id="thanks" tabindex="-1">You’re in! See you at sunrise. We’ll message you on WhatsApp with the details soon.<span class="thanks__ref" id="thanksRef"></span></div>
     </div>
     <div class="join__media" data-reveal="clip"><img src="assets/images/photos/runner-stretching-track.jpg" alt="Runner stretching on a track" loading="lazy"></div>
   </div>
