@@ -40,3 +40,6 @@ form .btn{justify-self:start;margin-top:8px}
 .form-error{color:#F2A0A8;font-size:.9rem;margin-top:-6px}
 .btn.is-busy{opacity:.7;pointer-events:none}
 .thanks__ref{display:block;margin-top:10px;font-size:.8rem;font-weight:400;opacity:.6}
+.thanks__wa{display:flex;gap:10px;width:100%;margin-top:22px;background:#25D366;color:#0B2B16;letter-spacing:.08em}
+.thanks__wa:hover{background:#1EBE5A}
+.thanks__wa svg{flex:none}
