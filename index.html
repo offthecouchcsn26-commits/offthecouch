@@ -40,8 +40,7 @@
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   // the script only exists on Vercel; skip it on the local static preview so it doesn't 404
-  window.OTC_STATIC_PREVIEW = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && location.port === '5173';
-  if (!window.OTC_STATIC_PREVIEW) {
+  if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
     var s = document.createElement('script'); s.defer = true; s.src = '/_vercel/insights/script.js'; document.head.appendChild(s);
   }
 </script>
@@ -181,17 +180,12 @@
       <h2 data-split="words">People in motion</h2>
     </div>
     <div class="moments__track">
-      <figure class="tile" data-cursor="View"><div class="tile__img"><img class="lazy" src="assets/images/photos/pack-motion-blur.jpg" alt="A pack of runners blurred in motion" loading="lazy"></div><figcaption><span>01</span>Find your pace</figcaption></figure>
+      <figure class="tile" data-cursor="View"><div class="tile__img"><img class="lazy" src="assets/images/photos/find_your_pace.jpeg" alt="Three runners jogging along a tree-lined road, black and white" loading="lazy"></div><figcaption><span>01</span>Find your pace</figcaption></figure>
       <figure class="tile" data-cursor="View"><div class="tile__img"><img class="lazy" src="assets/images/photos/runners-aerial-road.jpg" alt="Four runners seen from above on a road" loading="lazy"></div><figcaption><span>02</span>Move together</figcaption></figure>
       <figure class="tile" data-cursor="View"><div class="tile__img"><img class="lazy" src="assets/images/photos/track-sunrise-bw.jpg" alt="Runners on a track before sunrise, black and white" loading="lazy"></div><figcaption><span>03</span>Rise early</figcaption></figure>
       <figure class="tile" data-cursor="View"><div class="tile__img"><img class="lazy" src="assets/images/photos/runner-stretching-track.jpg" alt="A runner stretching on a red track" loading="lazy"></div><figcaption><span>04</span>Warm up right</figcaption></figure>
-      <figure class="tile" data-cursor="View"><div class="tile__img"><img class="lazy" src="assets/images/photos/silhouettes-motion.jpg" alt="Running silhouettes fading into motion" loading="lazy"></div><figcaption><span>05</span>Every step counts</figcaption></figure>
-      <figure class="tile tile--fuel">
-        <div class="tile__img">
-          <svg viewBox="0 0 200 140" aria-hidden="true"><path d="M20 70h90a45 45 0 01-90 0z" fill="#F8F6F2"/><circle cx="45" cy="62" r="13" fill="#9BB05A"/><circle cx="65" cy="54" r="15" fill="#D9573C"/><circle cx="87" cy="62" r="12" fill="#9BB05A"/><path d="M130 60h34v28a17 17 0 01-34 0z" fill="#F8F6F2"/><path d="M164 66a10 10 0 010 20" stroke="#F8F6F2" stroke-width="6" fill="none"/><path d="M142 50c-4-6 4-10 0-16M152 50c-4-6 4-10 0-16" stroke="#F8F6F2" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
-        </div>
-        <figcaption><span>06</span>Healthy fuel</figcaption>
-      </figure>
+      <figure class="tile" data-cursor="View"><div class="tile__img"><img class="lazy" src="assets/images/photos/every_step_counts.jpeg" alt="Two smiling women high-fiving mid-walk on a shaded road" loading="lazy"></div><figcaption><span>05</span>Every step counts</figcaption></figure>
+      <figure class="tile" data-cursor="View"><div class="tile__img"><img class="lazy" src="assets/images/photos/healthy_fuel.jpeg" alt="A bowl of oats topped with banana, walnuts and peanut butter" loading="lazy"></div><figcaption><span>06</span>Healthy fuel</figcaption></figure>
     </div>
   </div>
 </section>
